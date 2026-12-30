@@ -1,0 +1,173 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  Prior Auth Desk demo. One disposable stack: a Lambda function, an on-demand
+  DynamoDB table, a one-day log group and two IAM roles. Synthetic data only.
+  Created once with CreateStack and removed with DeleteStack. Never updated.
+
+# Every name is fixed. The developer's deployment policy and the roles'
+# permissions boundary name these exact resources, so nothing here is derived
+# from the stack name or a parameter. tests/test_infra_template.py compares
+# this file with ops/contract.py and with the two IAM policy templates.
+
+Parameters:
+  OfficeTokenDigests:
+    Type: String
+    NoEcho: true
+    Description: JSON object mapping the SHA-256 digest of each office token to its office. Digests only, never tokens.
+  RunId:
+    Type: String
+    AllowedPattern: "^run-[0-9]{8}t[0-9]{6}z-[0-9a-f]{8}$"
+    Description: Unique ID of this deployment. Tagged on the stack and every resource, and checked before deletion.
+
+Resources:
+  DraftsTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      TableName: prior-auth-desk-demo-drafts
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+        - AttributeName: sk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+        - AttributeName: sk
+          KeyType: RANGE
+      Tags:
+        - Key: project
+          Value: prior-auth-desk
+        - Key: run-id
+          Value: !Ref RunId
+
+  FunctionLogGroup:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      LogGroupName: /aws/lambda/prior-auth-desk-demo-backend
+      RetentionInDays: 1
+      Tags:
+        - Key: project
+          Value: prior-auth-desk
+        - Key: run-id
+          Value: !Ref RunId
+
+  RuntimeRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: prior-auth-desk-demo-runtime
+      Description: Execution role of the Prior Auth Desk demo function. Its own table, its own log streams and one model.
+      PermissionsBoundary: !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:policy/PriorAuthDeskRoleBoundary"
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: runtime-least-privilege
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: DraftsOnly
+                Effect: Allow
+                Action:
+                  - dynamodb:GetItem
+                  - dynamodb:Query
+                  - dynamodb:PutItem
+                  - dynamodb:UpdateItem
+                Resource: !Sub "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/prior-auth-desk-demo-drafts"
+              - Sid: WriteFunctionLogs
+                Effect: Allow
+                Action:
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: !Sub "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/prior-auth-desk-demo-backend:*"
+              - Sid: UseNovaProfile
+                Effect: Allow
+                Action: bedrock:InvokeModel
+                Resource: !Sub "arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/us.amazon.nova-2-lite-v1:0"
+              - Sid: OnlyThroughUSProfile
+                Effect: Allow
+                Action: bedrock:InvokeModel
+                Resource:
+                  - !Sub "arn:${AWS::Partition}:bedrock:us-east-1::foundation-model/amazon.nova-2-lite-v1:0"
+                  - !Sub "arn:${AWS::Partition}:bedrock:us-east-2::foundation-model/amazon.nova-2-lite-v1:0"
+                  - !Sub "arn:${AWS::Partition}:bedrock:us-west-2::foundation-model/amazon.nova-2-lite-v1:0"
+                Condition:
+                  StringEquals:
+                    bedrock:InferenceProfileArn: !Sub "arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/us.amazon.nova-2-lite-v1:0"
+      Tags:
+        - Key: project
+          Value: prior-auth-desk
+        - Key: run-id
+          Value: !Ref RunId
+
+  BackendFunction:
+    Type: AWS::Lambda::Function
+    # The log group exists first, so the function never needs to create one.
+    DependsOn: FunctionLogGroup
+    Properties:
+      FunctionName: prior-auth-desk-demo-backend
+      Description: Prior Auth Desk backend. Invoked directly with IAM authorization. No public URL.
+      Runtime: python3.13
+      Architectures:
+        - arm64
+      Handler: index.handler
+      Role: !GetAtt RuntimeRole.Arn
+      Timeout: 30
+      MemorySize: 256
+      Environment:
+        Variables:
+          DRAFTS_TABLE: prior-auth-desk-demo-drafts
+          BEDROCK_MODEL_ID: us.amazon.nova-2-lite-v1:0
+          OFFICE_TOKEN_SHA256: !Ref OfficeTokenDigests
+      Code:
+        # Placeholder. The real package is uploaded straight to Lambda after
+        # creation, so no S3 bucket is created or left behind.
+        ZipFile: |
+          def handler(event, context):
+              raise RuntimeError("The application package has not been uploaded yet.")
+      Tags:
+        - Key: project
+          Value: prior-auth-desk
+        - Key: run-id
+          Value: !Ref RunId
+
+  InvokerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: prior-auth-desk-demo-invoker
+      Description: Can invoke the Prior Auth Desk demo function and nothing else. Assumed by the local server and the evaluation.
+      PermissionsBoundary: !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:policy/PriorAuthDeskRoleBoundary"
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              AWS: !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:user/referral-desk-dev"
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: invoke-backend-only
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: InvokeDemoOnly
+                Effect: Allow
+                Action: lambda:InvokeFunction
+                Resource: !Sub "arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:function:prior-auth-desk-demo-backend"
+      Tags:
+        - Key: project
+          Value: prior-auth-desk
+        - Key: run-id
+          Value: !Ref RunId
+
+Outputs:
+  RunId:
+    Value: !Ref RunId
