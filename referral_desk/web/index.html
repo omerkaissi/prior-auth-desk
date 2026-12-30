@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prior Auth Desk</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-row">
+      <h1>Prior Auth Desk</h1>
+      <div class="badges">
+        <span id="mode-badge" class="badge">Checking mode…</span>
+        <span id="office-badge" class="badge badge-muted">Not signed in</span>
+      </div>
+    </div>
+    <p class="notice" role="note">
+      <strong>Synthetic data only.</strong> Fictional orders, offices and checklists.
+      This tool checks paperwork. It makes no clinical or payer decision and submits nothing.
+    </p>
+  </header>
+
+  <main>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <div id="alert" class="alert" role="alert" hidden></div>
+
+    <section id="session-panel" class="panel" aria-labelledby="session-title">
+      <h2 id="session-title">1 · Office session</h2>
+      <form id="session-form" class="row" autocomplete="off">
+        <label class="field">
+          <span>Office token</span>
+          <input id="token-input" type="password" autocomplete="off" spellcheck="false" required>
+        </label>
+        <label class="field">
+          <span>Reviewer label (self-reported)</span>
+          <input id="reviewer-input" type="text" maxlength="60" autocomplete="off" required>
+        </label>
+        <button id="sign-in" type="submit" class="primary">Sign in</button>
+        <button id="sign-out" type="button" hidden>Switch office</button>
+      </form>
+      <p class="hint">The token stays in this page's memory only. It is cleared when you switch office or reload.</p>
+    </section>
+
+    <section id="intake-panel" class="panel" aria-labelledby="intake-title" hidden>
+      <h2 id="intake-title">2 · Intake</h2>
+      <div id="sample-buttons" class="row" role="group" aria-label="Sample cases"></div>
+      <form id="intake-form">
+        <fieldset class="row">
+          <legend>Input type</legend>
+          <label class="check"><input type="radio" name="input-kind" value="note" checked> Free-text note</label>
+          <label class="check"><input type="radio" name="input-kind" value="json"> Order JSON</label>
+        </fieldset>
+        <label class="field">
+          <span>Order text (editable)</span>
+          <textarea id="source-input" rows="11" spellcheck="false" required></textarea>
+        </label>
+        <fieldset class="row">
+          <legend>Attachment inventory · documents actually received</legend>
+          <label class="check"><input type="checkbox" id="intake-order"> order</label>
+          <label class="check"><input type="checkbox" id="intake-report"> report</label>
+        </fieldset>
+        <p class="hint">Only this inventory counts as received. A sentence in the note never adds a document.</p>
+        <button id="prepare" type="submit" class="primary">Prepare draft</button>
+      </form>
+    </section>
+
+    <section id="review-panel" class="panel" aria-labelledby="review-title" hidden>
+      <h2 id="review-title">3 · Review</h2>
+      <p id="draft-summary" class="summary"></p>
+      <div class="columns">
+        <div class="column">
+          <h3>Source text</h3>
+          <pre id="source-view" class="source" tabindex="0"></pre>
+          <p id="report-statement" class="hint"></p>
+          <fieldset class="row">
+            <legend>Attachment inventory</legend>
+            <label class="check"><input type="checkbox" id="review-order"> order</label>
+            <label class="check"><input type="checkbox" id="review-report"> report</label>
+          </fieldset>
+          <h3>Office checklist</h3>
+          <div id="policy-view"></div>
+        </div>
+        <div class="column">
+          <h3>Administrative fields</h3>
+          <form id="fields-form"></form>
+          <h3>Findings</h3>
+          <ul id="findings" class="findings"></ul>
+          <h3>Follow-up draft</h3>
+          <pre id="follow-up" class="source" tabindex="0"></pre>
+          <div class="actions">
+            <button id="save" type="button">Save edits as new version</button>
+            <button id="approve" type="button" class="primary">Approve this version</button>
+            <button id="reject" type="button">Reject</button>
+            <button id="download" type="button">Download approved JSON</button>
+          </div>
+          <p id="action-hint" class="hint"></p>
+        </div>
+      </div>
+      <details id="export-details" hidden>
+        <summary>Last downloaded file</summary>
+        <pre id="export-view" class="source" tabindex="0"></pre>
+      </details>
+      <details open>
+        <summary>Review history</summary>
+        <ol id="audit" class="audit"></ol>
+      </details>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
