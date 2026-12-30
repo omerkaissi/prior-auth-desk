@@ -1,0 +1,22 @@
+{
+  "policy_id": "A-MRI-v1",
+  "office": "office-a",
+  "exam": "MRI",
+  "version": 1,
+  "title": "Fictional Office A · MRI request checklist",
+  "synthetic": true,
+  "sections": [
+    {
+      "section": "§1",
+      "rule": "required_documents",
+      "documents": ["order", "report"],
+      "text": "Fictional Office A checklist: an MRI request packet must hold the order and the accompanying report before staff prepare it for export."
+    },
+    {
+      "section": "§2",
+      "rule": "required_fields",
+      "fields": ["health_plan", "member_id", "ordering_provider", "facility", "exam"],
+      "text": "Fictional Office A checklist: name the plan, member identifier, ordering provider, current imaging facility and exam before export. A facility from a prior visit does not count."
+    }
+  ]
+}

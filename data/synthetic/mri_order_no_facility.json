@@ -1,0 +1,9 @@
+{
+  "order_id": "DEMO-MRI-002",
+  "patient_id": "DEMO-PATIENT-02",
+  "member_id": "000851",
+  "health_plan": "Demo Plan B",
+  "ordering_provider": "Demo Clinician 02",
+  "exam": "MRI",
+  "attachments": ["order", "report"]
+}

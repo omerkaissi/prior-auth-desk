@@ -1,0 +1,10 @@
+SYNTHETIC TRAINING NOTE    DEMO-PATIENT-01   /   f/u
+Prior imaging mentioned in chart.  Report requested from outside
+site -- still waiting. Pt says copy sent last wk, no report in packet.
+
+Plan per Demo Clinician 01
+  MRI ordered (see DEMO-MRI-001).  order attached.
+  site: Demo Imaging Center 01
+
+Registration addendum  /  Demo Plan A
+member # 000742   [copied again from card: 000742]

@@ -1,0 +1,15 @@
+[
+  {
+    "id": "ma-imaging-form-example",
+    "publisher": "Aetna",
+    "title": "Massachusetts CT/CTA/MRI/MRA Prior Authorization Form",
+    "url": "https://www.aetna.com/content/dam/aetna/pdfs/aetnacom/healthcare-professionals/documents-forms/ma-ct-cta-mri-mra-prior-auth-form.pdf",
+    "retrieved_on_utc": "2026-12-29",
+    "form_id": "GR-69749 (12-25)",
+    "location": "Page 1, sections 1–4",
+    "use": "Partial administrative mapping for fictional orders and JSON exports. No practice workflow, coverage rule, required attachment or destination is inferred.",
+    "mapping": "docs/FORM_MAPPING.md",
+    "ingest": false,
+    "redistribution": "No third-party document included."
+  }
+]

@@ -1,0 +1,47 @@
+# Local notes, interview prep and development tools
+/private/
+/.venv/
+/.runtime/
+.vscode/
+.idea/
+.DS_Store
+
+# Secrets and machine-local settings
+.env
+.env.*
+!.env.example
+.aws/
+.secrets/
+secrets/
+*.pem
+*.key
+*.p12
+*.tfstate
+*.tfstate.*
+*.tfvars
+.terraform/
+
+# Local policy downloads, database volumes and runtime output
+/data/downloads/
+/data/local/
+/pgdata/
+*.dump
+*.log
+/logs/
+
+# Python and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Web dependencies and build output
+node_modules/
+.next/

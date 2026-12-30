@@ -1,0 +1,22 @@
+{
+  "policy_id": "B-MRI-v1",
+  "office": "office-b",
+  "exam": "MRI",
+  "version": 1,
+  "title": "Fictional Office B · MRI request checklist",
+  "synthetic": true,
+  "sections": [
+    {
+      "section": "§1",
+      "rule": "required_documents",
+      "documents": ["order"],
+      "text": "Fictional Office B checklist: the order alone is accepted for an MRI request. A report may follow later and is not required for export."
+    },
+    {
+      "section": "§2",
+      "rule": "required_fields",
+      "fields": ["health_plan", "member_id", "ordering_provider", "exam"],
+      "text": "Fictional Office B checklist: name the plan, member identifier, ordering provider and exam before export. The imaging facility may stay pending."
+    }
+  ]
+}

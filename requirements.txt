@@ -1,0 +1,8 @@
+# Runtime for the local server and the operator tooling in ops/.
+# The Lambda package needs none of these: it uses the standard library and the
+# boto3 already in the Lambda runtime.
+fastapi>=0.115
+uvicorn>=0.30
+# The [crt] extra and 1.41 or later are needed for `aws login` console
+# credentials, which is the only way this project signs in to AWS.
+boto3[crt]>=1.41.0
