@@ -1,0 +1,40 @@
+{
+  "export_format": "prior-auth-desk.mri-request.v1",
+  "synthetic": true,
+  "form_reference": {
+    "form_id": "GR-69749 (12-25)",
+    "scope": "Partial administrative mapping of page 1, sections 1–4. No insurer has validated this format."
+  },
+  "fields": {
+    "health_plan": "Demo Plan A",
+    "member_id": "000742",
+    "ordering_provider": "Demo Clinician 01",
+    "facility": "Demo Imaging Center 01",
+    "exam": "MRI"
+  },
+  "form_locations": {
+    "health_plan": "§1 · plan name",
+    "member_id": "§1 · member identifier",
+    "ordering_provider": "§2 · ordering physician’s name",
+    "facility": "§3 · facility name",
+    "exam": "§4 · exam selection"
+  },
+  "local_metadata": {
+    "order_id": "DEMO-MRI-001",
+    "patient_id": "DEMO-PATIENT-01",
+    "attachments": [
+      "order"
+    ]
+  },
+  "review": {
+    "office": "office-b",
+    "draft_id": "D-aac37fe3d68c6703",
+    "version": 1,
+    "status": "approved",
+    "reviewed_by_self_reported": "Reviewer B (demo)",
+    "reviewed_at": "2026-12-30T07:51:20.641459+00:00",
+    "policy_id": "B-MRI-v1",
+    "exported_at": "2026-12-30T07:51:23.476389+00:00"
+  },
+  "disclaimer": "Approval means a staff member reviewed this draft. It is not a payer decision and nothing has been submitted."
+}

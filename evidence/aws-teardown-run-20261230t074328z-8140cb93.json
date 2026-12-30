@@ -1,0 +1,40 @@
+{
+  "run_id": "run-20261230t074328z-8140cb93",
+  "status": "deleted",
+  "region": "us-east-1",
+  "stack_name": "prior-auth-desk-demo",
+  "resources": [
+    "/aws/lambda/prior-auth-desk-demo-backend",
+    "prior-auth-desk-demo",
+    "prior-auth-desk-demo-backend",
+    "prior-auth-desk-demo-drafts",
+    "prior-auth-desk-demo-invoker",
+    "prior-auth-desk-demo-runtime"
+  ],
+  "code_sha256": "2VCTKu8acb0TPftka5JIzvgEoEoTBRujBLCO3o7qOAw=",
+  "model_id": "us.amazon.nova-2-lite-v1:0",
+  "started_at": "2026-12-30T07:43:28+00:00",
+  "verified_deleted_at": "2026-12-30T07:52:06+00:00",
+  "log": [
+    {
+      "at": "2026-12-30T07:43:28+00:00",
+      "event": "names confirmed absent; requesting the stack"
+    },
+    {
+      "at": "2026-12-30T07:43:28+00:00",
+      "event": "stack requested"
+    },
+    {
+      "at": "2026-12-30T07:44:10+00:00",
+      "event": "deployed and verified"
+    },
+    {
+      "at": "2026-12-30T07:51:49+00:00",
+      "event": "delete requested for the stack (attempt 1)"
+    },
+    {
+      "at": "2026-12-30T07:52:06+00:00",
+      "event": "all six names confirmed absent"
+    }
+  ]
+}

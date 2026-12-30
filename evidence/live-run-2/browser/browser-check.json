@@ -1,0 +1,445 @@
+{
+  "run_at_utc": "2026-12-30T07:51:31+00:00",
+  "base_url": "http://127.0.0.1:8001",
+  "browser": "Playwright WebKit, headless (Safari's engine, not Safari itself)",
+  "mode": {
+    "backend": "lambda",
+    "extractor": "amazon-bedrock",
+    "live": true,
+    "label": "Live \u00b7 AWS Lambda in us-east-1 \u00b7 Amazon Bedrock",
+    "model_id": "us.amazon.nova-2-lite-v1:0",
+    "function": "prior-auth-desk-demo-backend",
+    "region": "us-east-1",
+    "run_id": "run-20261230t074328z-8140cb93",
+    "model_call_limit": 40
+  },
+  "expected": "live",
+  "ran_to_the_end": true,
+  "evidence_kind": "Live: deployed AWS Lambda in us-east-1 with DynamoDB state. 3 of 3 note drafts carry token usage reported by Amazon Bedrock for us.amazon.nova-2-lite-v1:0.",
+  "evidence": {
+    "kind": "live",
+    "note_drafts": 3,
+    "note_drafts_with_bedrock_usage": 3,
+    "extractions": [
+      {
+        "provider": "amazon-bedrock",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "latency_ms": 1244,
+        "model_latency_ms": 1233,
+        "input_tokens": 2664,
+        "output_tokens": 324,
+        "stop_reason": "tool_use"
+      },
+      {
+        "provider": "amazon-bedrock",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "latency_ms": 1176.8,
+        "model_latency_ms": 1166,
+        "input_tokens": 2664,
+        "output_tokens": 324,
+        "stop_reason": "tool_use"
+      },
+      {
+        "provider": "amazon-bedrock",
+        "model_id": "us.amazon.nova-2-lite-v1:0",
+        "latency_ms": 1212.9,
+        "model_latency_ms": 1201,
+        "input_tokens": 2638,
+        "output_tokens": 291,
+        "stop_reason": "tool_use"
+      }
+    ]
+  },
+  "note_drafts": [
+    {
+      "draft": "A",
+      "fields_left_unknown_by_the_extractor": [],
+      "report_statement": "not_attached",
+      "blocking_findings_at_first_view": [
+        [
+          "missing_document",
+          "report"
+        ]
+      ],
+      "as_first_returned": {
+        "version": 1,
+        "checklist": "A-MRI-v1",
+        "plan": {
+          "value": "Demo Plan A",
+          "status": "supported",
+          "origin": "note",
+          "reason": null
+        },
+        "exam": {
+          "value": "MRI",
+          "status": "supported",
+          "origin": "note",
+          "reason": null
+        }
+      }
+    },
+    {
+      "draft": "B",
+      "fields_left_unknown_by_the_extractor": [],
+      "report_statement": "not_attached",
+      "blocking_findings_at_first_view": [],
+      "as_first_returned": {
+        "version": 1,
+        "checklist": "B-MRI-v1",
+        "plan": {
+          "value": "Demo Plan A",
+          "status": "supported",
+          "origin": "note",
+          "reason": null
+        },
+        "exam": {
+          "value": "MRI",
+          "status": "supported",
+          "origin": "note",
+          "reason": null
+        }
+      }
+    },
+    {
+      "draft": "002",
+      "fields_left_unknown_by_the_extractor": [
+        "health_plan",
+        "facility"
+      ],
+      "report_statement": "attached",
+      "blocking_findings_at_first_view": [
+        [
+          "missing_field",
+          "health_plan"
+        ]
+      ],
+      "as_first_returned": {
+        "version": 1,
+        "checklist": "B-MRI-v1",
+        "plan": {
+          "value": null,
+          "status": "unknown",
+          "origin": "note",
+          "reason": "returned_empty"
+        },
+        "exam": {
+          "value": "MRI",
+          "status": "supported",
+          "origin": "note",
+          "reason": null
+        }
+      }
+    }
+  ],
+  "reviewer_corrections": [],
+  "screenshot_tool_stylesheets_refused_by_the_page": 7,
+  "passed": 60,
+  "failed": 1,
+  "checks": [
+    {
+      "check": "synthetic-data notice is visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "mode badge shows the backend",
+      "passed": true,
+      "detail": "Live \u00b7 AWS Lambda in us-east-1 \u00b7 Amazon Bedrock"
+    },
+    {
+      "check": "the server reports the backend this run expects (live)",
+      "passed": true,
+      "detail": "backend=lambda live=True"
+    },
+    {
+      "check": "first Tab lands on the token field",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "token field is masked",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "a wrong token is refused",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "office badge comes from the session",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "token is not in storage, cookies, URL or the field",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "A: a draft was prepared from the note",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "A: the draft shows token usage reported by Bedrock for the approved model",
+      "passed": true,
+      "detail": "model=us.amazon.nova-2-lite-v1:0 tokens=2664+324 latency_ms=1244"
+    },
+    {
+      "check": "A: the health plan was read from the note, before any correction",
+      "passed": true,
+      "detail": "value='Demo Plan A' status=supported reason=None"
+    },
+    {
+      "check": "A: the exam was read from the note, before any correction",
+      "passed": true,
+      "detail": "value='MRI' status=supported reason=None"
+    },
+    {
+      "check": "A: this office's checklist A-MRI-v1 was selected, before any correction",
+      "passed": true,
+      "detail": "selected=A-MRI-v1"
+    },
+    {
+      "check": "A: source text is shown beside the fields",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "A: member ID keeps its leading zeroes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "A: missing report is cited to A-MRI-v1 \u00a71",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "A: follow-up draft asks for the report",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "A: report is not in the inventory",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "A: download is disabled before approval",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "A: approving with an open finding is blocked by the server",
+      "passed": true,
+      "detail": "Resolve the open findings before approving. (blocking_findings)"
+    },
+    {
+      "check": "A: the refusal is on screen where the reviewer is working, without scrolling",
+      "passed": true,
+      "detail": "top=8 bottom=52 viewport=860"
+    },
+    {
+      "check": "unsaved edits disable approve and download",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "A: saving creates version 2 with no blocking finding",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "check": "A: version 2 is approved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "office-a-v2: the approved version can be downloaded",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "office-a-v2: downloaded fields equal the five displayed fields",
+      "passed": true,
+      "detail": "file=office-a-v2-prior-auth-DEMO-MRI-001-v2.json keys=['exam', 'facility', 'health_plan', 'member_id', 'ordering_provider']"
+    },
+    {
+      "check": "A: export records office, version and reviewer",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "A: editing the approved draft returns it to pending review",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "A: a value typed by a person is marked as entered by a reviewer",
+      "passed": true,
+      "detail": "Entered by a reviewer."
+    },
+    {
+      "check": "office-a-v3: the approved version can be downloaded",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "office-a-v3: downloaded fields equal the five displayed fields",
+      "passed": true,
+      "detail": "file=office-a-v3-prior-auth-DEMO-MRI-001-v3.json keys=['exam', 'facility', 'health_plan', 'member_id', 'ordering_provider']"
+    },
+    {
+      "check": "A: re-approved export carries the edited facility",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "A: history lists created, edited, approved and exported",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "switching office clears the draft and the intake",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "B: a draft was prepared from the note",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "B: the draft shows token usage reported by Bedrock for the approved model",
+      "passed": true,
+      "detail": "model=us.amazon.nova-2-lite-v1:0 tokens=2664+324 latency_ms=1176.8"
+    },
+    {
+      "check": "B: the health plan was read from the note, before any correction",
+      "passed": true,
+      "detail": "value='Demo Plan A' status=supported reason=None"
+    },
+    {
+      "check": "B: the exam was read from the note, before any correction",
+      "passed": true,
+      "detail": "value='MRI' status=supported reason=None"
+    },
+    {
+      "check": "B: this office's checklist B-MRI-v1 was selected, before any correction",
+      "passed": true,
+      "detail": "selected=B-MRI-v1"
+    },
+    {
+      "check": "B: the same order raises no finding about the report",
+      "passed": true,
+      "detail": "No open findings against this office's checklist."
+    },
+    {
+      "check": "B: cites only B-MRI-v1",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "B: the report is still absent from the inventory",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "B: same order has no blocking finding, after any reviewer correction",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "check": "B: the draft is approved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "office-b-v1: the approved version can be downloaded",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "office-b-v1: downloaded fields equal the five displayed fields",
+      "passed": true,
+      "detail": "file=office-b-v1-prior-auth-DEMO-MRI-001-v1.json keys=['exam', 'facility', 'health_plan', 'member_id', 'ordering_provider']"
+    },
+    {
+      "check": "B: export belongs to office-b and has no report attachment",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "002: a draft was prepared from the note",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "002: the draft shows token usage reported by Bedrock for the approved model",
+      "passed": true,
+      "detail": "model=us.amazon.nova-2-lite-v1:0 tokens=2638+291 latency_ms=1212.9"
+    },
+    {
+      "check": "002: the health plan was read from the note, before any correction",
+      "passed": false,
+      "detail": "value=None status=unknown reason=returned_empty"
+    },
+    {
+      "check": "002: the exam was read from the note, before any correction",
+      "passed": true,
+      "detail": "value='MRI' status=supported reason=None"
+    },
+    {
+      "check": "002: this office's checklist B-MRI-v1 was selected, before any correction",
+      "passed": true,
+      "detail": "selected=B-MRI-v1"
+    },
+    {
+      "check": "002: facility stays empty and is not taken from the old site",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "002: an empty field says to check the source and does not claim the source leaves it out",
+      "passed": true,
+      "detail": "Unknown \u00b7 check the source."
+    },
+    {
+      "check": "layout fits a 390px phone width without sideways scrolling",
+      "passed": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "check": "outside the page: Office B cannot read Office A's draft",
+      "passed": true,
+      "detail": "HTTP 404"
+    },
+    {
+      "check": "outside the page: Office B cannot export Office A's draft",
+      "passed": true,
+      "detail": "HTTP 404"
+    },
+    {
+      "check": "outside the page: the superseded approved version cannot be exported",
+      "passed": true,
+      "detail": "HTTP 409"
+    },
+    {
+      "check": "outside the page: no token is refused",
+      "passed": true,
+      "detail": "HTTP 401"
+    },
+    {
+      "check": "no unexpected browser console errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "the run proves what it was asked to prove (live)",
+      "passed": true,
+      "detail": "Live: deployed AWS Lambda in us-east-1 with DynamoDB state. 3 of 3 note drafts carry token usage reported by Amazon Bedrock for us.amazon.nova-2-lite-v1:0."
+    }
+  ]
+}
