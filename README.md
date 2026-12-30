@@ -8,7 +8,8 @@ My first keyword check said yes. It found “report” and “attached” in [th
 
 ## Why I built this
 
-When I asked the CEO and management team at a neurology group what I could help automate, I had referrals in mind. They were already processing those as soon as they came in. The CEO brought up getting prior authorization for tests like MRIs.
+When I asked the CEO and management team at The Neurology Group what I could help automate, I had referrals in mind. They were already processing those as soon as they came in. The CEO brought up getting prior authorization for tests like MRIs.
+
 
 I wanted to answer one question. Once a doctor orders an MRI, what does the office still need to track down?
 
