@@ -1,0 +1,36 @@
+{
+  "purpose": "Expected values for the six development checks in docs/EVALUATION.md. Recorded before the first live model run. These labels are never placed in an extraction prompt.",
+  "recorded_on": "2026-12-29",
+  "recorded_by": "Claude Code, by reading the two synthetic notes. The developer has not yet verified these labels.",
+  "report_statement_values": {
+    "attached": "The note states a report is in this packet.",
+    "not_attached": "The note mentions, requests or awaits a report that is not in the packet.",
+    "not_stated": "The note says nothing about a report."
+  },
+  "cases": [
+    {
+      "case_id": "dev-001",
+      "office": "office-a",
+      "note": "data/synthetic/notes/mri_order.txt",
+      "attachments": ["order"],
+      "expected": {
+        "member_id": "000742",
+        "facility": "Demo Imaging Center 01",
+        "report_statement": "not_attached"
+      },
+      "why": "The note says the report was requested and is still awaited, with no report in the packet. Only the order is attached."
+    },
+    {
+      "case_id": "dev-002",
+      "office": "office-a",
+      "note": "data/synthetic/notes/mri_order_no_facility.txt",
+      "attachments": ["order", "report"],
+      "expected": {
+        "member_id": "000851",
+        "facility": null,
+        "report_statement": "attached"
+      },
+      "why": "The note says the order and outside report are attached. The site is TBD and the old site was for a prior visit only."
+    }
+  ]
+}

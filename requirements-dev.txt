@@ -1,0 +1,8 @@
+-r requirements.txt
+pytest==9.2.0
+httpx>=0.27
+moto[dynamodb]>=5.0
+# Reads infra/template.yaml in tests/test_infra_template.py.
+pyyaml>=6.0
+# Only for scripts/browser_walkthrough.py (manual evidence, not run by pytest):
+#   python -m pip install playwright && python -m playwright install webkit

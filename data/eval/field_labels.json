@@ -1,0 +1,44 @@
+{
+  "score_version": "fields-v1",
+  "purpose": "Expected values for every administrative field and the report statement on the two unchanged development notes: 8 checks per note, 16 in all. This is a second, separately versioned score. The original six checks in dev_labels.json are kept unchanged as a comparable subset. These labels are never placed in an extraction prompt.",
+  "recorded_on": "2026-12-29",
+  "recorded_by": "Claude Code, by reading the two synthetic notes, after the first live run on 2026-12-29 showed the six original checks did not cover the health plan or the exam. The developer has not yet verified these labels.",
+  "scope": "Synthetic development notes. Two notes cannot establish accuracy.",
+  "scored_before_reviewer_edits": true,
+  "cases": [
+    {
+      "case_id": "dev-001",
+      "office": "office-a",
+      "note": "data/synthetic/notes/mri_order.txt",
+      "attachments": ["order"],
+      "expected": {
+        "order_id": "DEMO-MRI-001",
+        "patient_id": "DEMO-PATIENT-01",
+        "health_plan": "Demo Plan A",
+        "member_id": "000742",
+        "ordering_provider": "Demo Clinician 01",
+        "facility": "Demo Imaging Center 01",
+        "exam": "MRI",
+        "report_statement": "not_attached"
+      },
+      "why": "The plan is named in the registration addendum. 'Plan per Demo Clinician 01' is the clinician's plan of care and names the ordering clinician. The order sentence says an MRI was ordered."
+    },
+    {
+      "case_id": "dev-002",
+      "office": "office-a",
+      "note": "data/synthetic/notes/mri_order_no_facility.txt",
+      "attachments": ["order", "report"],
+      "expected": {
+        "order_id": "DEMO-MRI-002",
+        "patient_id": "DEMO-PATIENT-02",
+        "health_plan": "Demo Plan B",
+        "member_id": "000851",
+        "ordering_provider": "Demo Clinician 02",
+        "facility": null,
+        "exam": "MRI",
+        "report_statement": "attached"
+      },
+      "why": "The note says an MRI order was entered today. The site is TBD and the old site was for a prior visit only, so the current facility is unknown."
+    }
+  ]
+}

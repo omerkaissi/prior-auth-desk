@@ -1,0 +1,26 @@
+# Runs the offline pytest suite on every push.
+#
+# No cloud calls happen here. The job has no AWS credentials and no secrets.
+# DynamoDB is replaced by an in-process double (moto) and the model by
+# scripted responses, so a push can never spend money or deploy anything.
+name: tests
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pytest -q
