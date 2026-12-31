@@ -1,6 +1,6 @@
 # Try an MRI review
 
-With the local app running, open [the interactive demo](http://127.0.0.1:8000/static/demo.html). The demo uses two fictional MRI orders and two fictional office checklists.
+[Open the interactive demo](https://omerkaissi.github.io/prior-auth-desk/) to compare two fictional MRI orders and two office checklists. No sign-in is required.
 
 ## A one-minute walkthrough
 

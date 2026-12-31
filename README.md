@@ -4,7 +4,9 @@ The patient says they sent the report last week. Would you mark it as attached?
 
 My first keyword check said yes. It found “report” and “attached” in [the same note](data/synthetic/notes/mri_order.txt). But the note says “order attached” and “no report in packet.”
 
-[Watch the 71-second demo](evidence/live-run-2/browser/walkthrough-live.webm) · [What happened on AWS](docs/RUN_HISTORY.md)
+**[Try the interactive demo](https://omerkaissi.github.io/prior-auth-desk/)** · [Watch the 71-second AWS walkthrough](evidence/live-run-2/browser/walkthrough-live.webm) · [What happened on AWS](docs/RUN_HISTORY.md)
+
+Open **Case 001** and switch from **Office A** to **Office B**. You can now approve the same order because only Office A requires the report. The [browser demo](docs/INTERACTIVE_DEMO.md) uses two synthetic cases and runs without a login or live AWS calls.
 
 ## Why I built this
 
@@ -84,7 +86,7 @@ These are [two development notes and four paired examples](docs/LABEL_REVIEW.md)
 python -m pytest -q
 ```
 
-On a fresh checkout, 451 tests run offline. Three more compare the CloudFormation template and deployment tools with private IAM policies. They skip when those files are missing. All 454 passed on my Mac.
+On a fresh checkout, 485 tests run offline. Three more compare the CloudFormation template and deployment tools with private IAM policies. They skip when those files are missing. All 488 passed on my Mac.
 
 ## How this was built
 
